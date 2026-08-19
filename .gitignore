@@ -1,0 +1,44 @@
+# Variáveis de ambiente e credenciais locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Documentação mantida apenas localmente
+SUPABASE_SETUP.md
+
+# Dependências e artefatos de build/teste
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.parcel-cache/
+.vite/
+
+# Logs e arquivos temporários
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Caches de ferramentas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
