@@ -4,6 +4,12 @@ O **MaisHoras** é um formulário de pesquisa acadêmica desenvolvido como parte
 
 A pesquisa tem como objetivo compreender as principais dificuldades enfrentadas pelos estudantes durante o cumprimento das atividades de extensão universitária.
 
+## Acesse o formulário
+
+O formulário está disponível publicamente pelo GitHub Pages:
+
+**[Responder à pesquisa MaisHoras](https://pedrobatista2024.github.io/FORMUL-RIO-MAIS-HORAS/)**
+
 ## Para que serve
 
 As respostas coletadas ajudam a identificar questões como:
