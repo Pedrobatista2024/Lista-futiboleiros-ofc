@@ -130,7 +130,7 @@
     const section = (icon, title, items, max) => {
       const count = max ? `${items.length}/${max}` : items.length;
       const names = items.length
-        ? items.map((player, index) => `${index + 1}. ${player.nome}${player.pagamento ? ` — ${player.pagamento === "pago" ? "PAGO" : "PENDENTE"}` : ""}`).join("\n")
+        ? items.map((player, index) => `${index + 1}. ${player.nome}${player.pagamento ? `\u00a0—\u00a0${player.pagamento === "pago" ? "PAGO" : "PENDENTE"}` : ""}`).join("\n")
         : "— Nenhum nome —";
       return `${icon} ${title} — ${count}\n\n${names}`;
     };
@@ -140,7 +140,8 @@
       section("⚽", "TITULARES", lists.titulares, 20),
       section("🟡", "RESERVAS", lists.reservas, 4),
       section("⏳", "LISTA DE ESPERA", lists.espera),
-      `Lista atualizada em:\n${formatShareTime(data.consultado_em)}`
+      `Lista atualizada em:\n${formatShareTime(data.consultado_em)}`,
+      `Inscreva-se em:\n${new URL("./", window.location.href).href}`
     ].join("\n\n");
   }
   async function getFreshShareText() { return buildShareText(await rpc("obter_lista_publica")); }
