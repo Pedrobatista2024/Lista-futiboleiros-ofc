@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#101d17">
+  <title>Administração | Futeboleiros OFC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-ball" aria-hidden="true">⚽</span><span>FUTEBOLEROS <b>OFC</b></span></a>
+    <a class="admin-link" href="./">Voltar à lista pública</a>
+  </header>
+
+  <main class="page-shell admin-shell">
+    <section class="admin-hero"><p class="kicker">Acesso restrito</p><h1>Painel do administrador</h1><p>Gerencie a edição atual, goleiros e jogadores inscritos.</p></section>
+    <div id="admin-alert" class="alert" role="alert" tabindex="-1" hidden></div>
+
+    <section id="login-view" class="admin-card login-card" aria-labelledby="login-title">
+      <h2 id="login-title">Entrar</h2><p>Use o usuário administrador criado no Supabase Auth.</p>
+      <form id="login-form" class="admin-form">
+        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="6">
+        <button id="login-button" class="primary-button" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <div id="dashboard-view" hidden>
+      <section class="admin-toolbar">
+        <div><span class="session-label">Sessão autenticada</span><strong id="admin-email"></strong></div>
+        <button id="logout-button" class="secondary-button" type="button">Sair</button>
+      </section>
+
+      <section class="admin-card racha-manager">
+        <div><p class="kicker">Edição atual</p><h2 id="admin-racha-name">Carregando...</h2><p id="admin-racha-status"></p></div>
+        <div class="admin-actions">
+          <button id="toggle-racha" class="primary-button" type="button">Alterar status</button>
+          <button id="new-racha-button" class="secondary-button" type="button">Criar nova edição</button>
+        </div>
+        <form id="new-racha-form" class="inline-admin-form" hidden>
+          <label for="new-racha-name">Nome da nova edição</label>
+          <div><input id="new-racha-name" maxlength="80" placeholder="Ex.: Racha 02" required><button class="primary-button" type="submit">Criar e selecionar</button></div>
+          <small>A edição anterior será fechada e permanecerá no histórico do banco.</small>
+        </form>
+      </section>
+
+      <div class="admin-grid">
+        <section class="admin-card">
+          <div class="admin-section-title"><div><p class="kicker">Máximo de 4</p><h2>Goleiros</h2></div><strong id="admin-keeper-count">0/4</strong></div>
+          <form id="keeper-form" class="inline-admin-form">
+            <label for="keeper-name">Adicionar goleiro</label>
+            <div><input id="keeper-name" maxlength="80" placeholder="Nome do goleiro" required><button class="primary-button" type="submit">Adicionar</button></div>
+          </form>
+          <ul id="admin-keepers" class="management-list"></ul>
+        </section>
+
+        <section class="admin-card players-admin">
+          <div class="admin-section-title"><div><p class="kicker">Fila ativa</p><h2>Jogadores de linha</h2></div><button id="admin-refresh" class="icon-button" type="button" aria-label="Atualizar">↻</button></div>
+          <div id="admin-players" class="admin-player-groups"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog"><h2 id="dialog-title">Confirmar ação</h2><p id="dialog-message"></p><div><button value="cancel" class="secondary-button">Cancelar</button><button value="confirm" class="danger-button">Confirmar</button></div></form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

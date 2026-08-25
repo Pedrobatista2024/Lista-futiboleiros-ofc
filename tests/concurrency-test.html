@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste de concorrência | Futeboleiros OFC</title><style>body{max-width:760px;margin:40px auto;padding:0 20px;font:16px system-ui;line-height:1.5}button{padding:12px 18px}pre{padding:16px;overflow:auto;background:#f1f3f1;border-radius:10px;white-space:pre-wrap}.warning{color:#9a3412}</style></head>
+<body>
+  <h1>Teste de concorrência</h1>
+  <p class="warning"><strong>Atenção:</strong> este teste cria 30 inscrições reais com prefixo “Teste Concorrência”. Use somente em uma edição de teste aberta e remova os nomes pelo painel depois.</p>
+  <button id="run">Simular 30 inscrições simultâneas</button>
+  <pre id="output">Aguardando...</pre>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../config.js"></script>
+  <script>
+    document.querySelector('#run').addEventListener('click', async () => {
+      const output=document.querySelector('#output'), button=document.querySelector('#run'); button.disabled=true; output.textContent='Executando...';
+      const c=window.MAISHORAS_CONFIG, client=supabase.createClient(c.SUPABASE_URL,c.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false}});
+      const calls=Array.from({length:30},(_,i)=>client.rpc('realizar_inscricao',{p_nome:`Teste Concorrência ${String(i+1).padStart(2,'0')}`}));
+      const results=await Promise.all(calls); const ok=results.filter(r=>!r.error).map(r=>r.data), errors=results.filter(r=>r.error);
+      const groups=ok.reduce((a,x)=>(a[x.categoria]=(a[x.categoria]||0)+1,a),{}); const keys=ok.map(x=>`${x.categoria}:${x.posicao}`); const duplicated=keys.filter((x,i)=>keys.indexOf(x)!==i);
+      output.textContent=JSON.stringify({total_confirmado:ok.length,erros:errors.length,categorias:groups,posicoes_duplicadas:[...new Set(duplicated)],resultado:ok},null,2); button.disabled=false;
+    });
+  </script>
+</body>
+</html>

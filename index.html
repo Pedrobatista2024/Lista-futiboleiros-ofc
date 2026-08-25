@@ -3,195 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pesquisa acadêmica sobre atividades de extensão do Projeto Integrador MaisHoras.">
-  <meta name="theme-color" content="#153f3b">
-  <title>Pesquisa acadêmica | MaisHoras</title>
+  <meta name="description" content="Lista de inscrição do racha Futeboleiros OFC.">
+  <meta name="theme-color" content="#101d17">
+  <title>Lista do Racha | Futeboleiros OFC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="MaisHoras — início">
-      <span class="brand-mark" aria-hidden="true">M+</span>
-      <span>MaisHoras</span>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Futeboleiros OFC — início">
+      <span class="brand-ball" aria-hidden="true">⚽</span>
+      <span>FUTEBOLEROS <b>OFC</b></span>
     </a>
-    <span class="header-tag">Projeto Integrador</span>
+    <a class="admin-link" href="./admin.html">Área do administrador</a>
   </header>
 
-  <main>
-    <section id="already-answered" class="status-screen card" hidden tabindex="-1" aria-labelledby="already-title">
-      <div class="status-icon" aria-hidden="true">✓</div>
-      <p class="eyebrow">Participação registrada</p>
-      <h1 id="already-title">Parece que você já respondeu esta pesquisa.</h1>
-      <p>Obrigado por contribuir com o Projeto Integrador MaisHoras. Este aviso ajuda a evitar envios duplicados neste navegador.</p>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="kicker">Racha da semana</p>
+        <h1>Lista de Inscrição<br>do Racha</h1>
+        <p id="racha-name" class="racha-name">Carregando edição atual...</p>
+      </div>
+      <div id="status-badge" class="status-badge loading" aria-live="polite">
+        <span></span> Sincronizando
+      </div>
     </section>
 
-    <div id="survey-content">
-      <section class="hero" aria-labelledby="page-title">
+    <section id="global-alert" class="alert" role="alert" tabindex="-1" hidden></section>
+
+    <section class="signup-card" aria-labelledby="signup-title">
+      <div class="signup-copy">
+        <span class="step-number">01</span>
         <div>
-          <p class="eyebrow">Pesquisa acadêmica · Resposta anônima</p>
-          <h1 id="page-title">Sua experiência pode melhorar as atividades de extensão.</h1>
-          <p class="hero-text">Esta pesquisa faz parte do Projeto Integrador MaisHoras e busca compreender as dificuldades dos estudantes com atividades de extensão. As respostas serão usadas exclusivamente para análise acadêmica.</p>
-          <div class="survey-meta" aria-label="Informações da pesquisa">
-            <span>10 perguntas</span><span>≈ 3 minutos</span><span>Sem dados pessoais</span>
-          </div>
+          <h2 id="signup-title">Garanta sua vaga</h2>
+          <p>Digite seu nome. Sua posição será definida automaticamente pela ordem oficial do banco.</p>
         </div>
-        <aside class="purpose-card" aria-label="Sobre a pesquisa">
-          <span class="purpose-number">10</span>
-          <p>respostas rápidas para ajudar a construir uma solução mais útil para estudantes.</p>
-        </aside>
-      </section>
+      </div>
 
-      <section class="progress-panel" aria-label="Progresso da pesquisa">
-        <div class="progress-copy">
-          <span id="progress-label">0 de 10 respondidas</span>
-          <strong id="progress-percent">0%</strong>
+      <form id="signup-form" novalidate>
+        <label for="player-name">Seu nome</label>
+        <div class="input-row">
+          <input id="player-name" name="nome" type="text" minlength="2" maxlength="80" autocomplete="name" placeholder="Digite seu nome completo" required disabled>
+          <button id="signup-button" type="submit" disabled>
+            <span class="button-label">Inscrever-se</span>
+            <span class="spinner" aria-hidden="true" hidden></span>
+          </button>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-labelledby="progress-label">
-          <span id="progress-bar"></span>
-        </div>
-      </section>
-
-      <form id="survey-form" novalidate>
-        <div id="form-alert" class="form-alert" role="alert" tabindex="-1" hidden></div>
-
-        <fieldset class="question-card" data-question="1">
-          <legend><span>01</span> Em qual etapa da graduação você está?</legend>
-          <div class="options">
-            <label><input type="radio" name="etapa_graduacao" value="1º ao 3º semestre" required><span>1º ao 3º semestre</span></label>
-            <label><input type="radio" name="etapa_graduacao" value="4º ao 6º semestre"><span>4º ao 6º semestre</span></label>
-            <label><input type="radio" name="etapa_graduacao" value="7º semestre em diante"><span>7º semestre em diante</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="2">
-          <legend><span>02</span> Você sabe quantas horas de extensão precisa cumprir para concluir seu curso?</legend>
-          <div class="options">
-            <label><input type="radio" name="conhecimento_horas" value="Sim, sei exatamente" required><span>Sim, sei exatamente</span></label>
-            <label><input type="radio" name="conhecimento_horas" value="Sei que preciso cumprir, mas não sei quantas"><span>Sei que preciso cumprir, mas não sei quantas</span></label>
-            <label><input type="radio" name="conhecimento_horas" value="Não sei se preciso cumprir"><span>Não sei se preciso cumprir</span></label>
-            <label><input type="radio" name="conhecimento_horas" value="Meu curso não exige / não se aplica"><span>Meu curso não exige / não se aplica</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="3">
-          <legend><span>03</span> Atualmente, como você costuma encontrar oportunidades para cumprir horas de extensão?</legend>
-          <div class="options">
-            <label><input type="radio" name="canal_oportunidades" value="Grupos de WhatsApp ou mensagens" required><span>Grupos de WhatsApp ou mensagens</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Professores ou colegas"><span>Professores ou colegas</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Redes sociais"><span>Redes sociais</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Site/portal da faculdade"><span>Site/portal da faculdade</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Cartazes ou murais"><span>Cartazes ou murais</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Procuro diretamente ONGs/projetos"><span>Procuro diretamente ONGs/projetos</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Tenho dificuldade e não sei onde procurar"><span>Tenho dificuldade e não sei onde procurar</span></label>
-            <label><input type="radio" name="canal_oportunidades" value="Ainda não procurei"><span>Ainda não procurei</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="4">
-          <legend><span>04</span> Qual é a sua maior dificuldade ao procurar uma atividade de extensão?</legend>
-          <div class="options">
-            <label><input type="radio" name="maior_dificuldade" value="Encontrar oportunidades disponíveis" required><span>Encontrar oportunidades disponíveis</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Encontrar atividades relacionadas ao meu curso"><span>Encontrar atividades relacionadas ao meu curso</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Encontrar atividades compatíveis com meus horários"><span>Encontrar atividades compatíveis com meus horários</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Saber quantas horas a atividade oferece"><span>Saber quantas horas a atividade oferece</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Saber se a atividade será aceita pela faculdade"><span>Saber se a atividade será aceita pela faculdade</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Entender como participar/se inscrever"><span>Entender como participar/se inscrever</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Não tenho dificuldades"><span>Não tenho dificuldades</span></label>
-            <label><input type="radio" name="maior_dificuldade" value="Ainda não procurei"><span>Ainda não procurei</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="5">
-          <legend><span>05</span> Você consegue encontrar atividades de extensão relacionadas à sua área de formação?</legend>
-          <div class="options">
-            <label><input type="radio" name="atividade_area" value="Sim, com facilidade" required><span>Sim, com facilidade</span></label>
-            <label><input type="radio" name="atividade_area" value="Sim, mas com alguma dificuldade"><span>Sim, mas com alguma dificuldade</span></label>
-            <label><input type="radio" name="atividade_area" value="Raramente encontro"><span>Raramente encontro</span></label>
-            <label><input type="radio" name="atividade_area" value="Nunca encontro"><span>Nunca encontro</span></label>
-            <label><input type="radio" name="atividade_area" value="Ainda não procurei"><span>Ainda não procurei</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="6">
-          <legend><span>06</span> Nas atividades presenciais de que você participou, como sua presença normalmente foi registrada?</legend>
-          <div class="options">
-            <label><input type="radio" name="registro_presenca" value="Lista de presença em papel" required><span>Lista de presença em papel</span></label>
-            <label><input type="radio" name="registro_presenca" value="Formulário on-line, como Google Forms"><span>Formulário on-line, como Google Forms</span></label>
-            <label><input type="radio" name="registro_presenca" value="Aplicativo ou sistema específico"><span>Aplicativo ou sistema específico</span></label>
-            <label><input type="radio" name="registro_presenca" value="Assinatura/ficha manual"><span>Assinatura/ficha manual</span></label>
-            <label><input type="radio" name="registro_presenca" value="Não houve controle de presença"><span>Não houve controle de presença</span></label>
-            <label><input type="radio" name="registro_presenca" value="Ainda não participei de atividade presencial"><span>Ainda não participei de atividade presencial</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="7">
-          <legend><span>07</span> Você já teve algum problema relacionado ao registro da sua participação em uma atividade?</legend>
-          <div class="options">
-            <label><input type="radio" name="problema_registro" value="Sim, minha presença não foi registrada corretamente" required><span>Sim, minha presença não foi registrada corretamente</span></label>
-            <label><input type="radio" name="problema_registro" value="Sim, houve erro nos meus dados/nome"><span>Sim, houve erro nos meus dados/nome</span></label>
-            <label><input type="radio" name="problema_registro" value="Sim, perdi ou tive dificuldade para conseguir a comprovação"><span>Sim, perdi ou tive dificuldade para conseguir a comprovação</span></label>
-            <label><input type="radio" name="problema_registro" value="Sim, tive outro problema relacionado ao registro"><span>Sim, tive outro problema relacionado ao registro</span></label>
-            <label><input type="radio" name="problema_registro" value="Não, nunca tive problemas"><span>Não, nunca tive problemas</span></label>
-            <label><input type="radio" name="problema_registro" value="Ainda não participei"><span>Ainda não participei</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="8">
-          <legend><span>08</span> Quanto tempo você normalmente espera para receber o certificado ou declaração após concluir uma atividade?</legend>
-          <div class="options">
-            <label><input type="radio" name="tempo_certificado" value="Recebo no mesmo dia" required><span>Recebo no mesmo dia</span></label>
-            <label><input type="radio" name="tempo_certificado" value="De 1 a 7 dias"><span>De 1 a 7 dias</span></label>
-            <label><input type="radio" name="tempo_certificado" value="De 1 a 2 semanas"><span>De 1 a 2 semanas</span></label>
-            <label><input type="radio" name="tempo_certificado" value="De 2 semanas a 1 mês"><span>De 2 semanas a 1 mês</span></label>
-            <label><input type="radio" name="tempo_certificado" value="Mais de 1 mês"><span>Mais de 1 mês</span></label>
-            <label><input type="radio" name="tempo_certificado" value="Já precisei cobrar ou nunca recebi"><span>Já precisei cobrar ou nunca recebi</span></label>
-            <label><input type="radio" name="tempo_certificado" value="Ainda não participei"><span>Ainda não participei</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card" data-question="9">
-          <legend><span>09</span> Como você considera o processo de comprovar/validar suas horas de extensão junto à faculdade?</legend>
-          <div class="options">
-            <label><input type="radio" name="dificuldade_validacao" value="Muito simples" required><span>Muito simples</span></label>
-            <label><input type="radio" name="dificuldade_validacao" value="Simples"><span>Simples</span></label>
-            <label><input type="radio" name="dificuldade_validacao" value="Nem simples nem complicado"><span>Nem simples nem complicado</span></label>
-            <label><input type="radio" name="dificuldade_validacao" value="Complicado"><span>Complicado</span></label>
-            <label><input type="radio" name="dificuldade_validacao" value="Muito complicado"><span>Muito complicado</span></label>
-            <label><input type="radio" name="dificuldade_validacao" value="Não sei como funciona"><span>Não sei como funciona</span></label>
-            <label><input type="radio" name="dificuldade_validacao" value="Ainda não precisei fazer isso"><span>Ainda não precisei fazer isso</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <fieldset class="question-card highlight-card" data-question="10">
-          <legend><span>10</span> Se existisse uma plataforma onde você pudesse encontrar oportunidades de extensão, se inscrever, registrar sua presença e acessar seus certificados em um só lugar, você utilizaria?</legend>
-          <div class="options">
-            <label><input type="radio" name="intencao_uso" value="Com certeza utilizaria" required><span>Com certeza utilizaria</span></label>
-            <label><input type="radio" name="intencao_uso" value="Provavelmente utilizaria"><span>Provavelmente utilizaria</span></label>
-            <label><input type="radio" name="intencao_uso" value="Talvez utilizaria"><span>Talvez utilizaria</span></label>
-            <label><input type="radio" name="intencao_uso" value="Provavelmente não utilizaria"><span>Provavelmente não utilizaria</span></label>
-            <label><input type="radio" name="intencao_uso" value="Não utilizaria"><span>Não utilizaria</span></label>
-          </div><p class="field-error" aria-live="polite"></p>
-        </fieldset>
-
-        <div class="submit-area">
-          <p>Ao enviar, você confirma a participação voluntária nesta pesquisa acadêmica anônima.</p>
-          <button id="submit-button" type="submit"><span class="button-label">Enviar respostas</span><span class="spinner" hidden aria-hidden="true"></span></button>
-        </div>
+        <p id="name-error" class="field-error" aria-live="polite"></p>
       </form>
-    </div>
 
-    <section id="success-screen" class="status-screen card" hidden tabindex="-1" aria-labelledby="success-title">
-      <div class="status-icon" aria-hidden="true">✓</div>
-      <p class="eyebrow">Resposta enviada</p>
-      <h1 id="success-title">Obrigado pela participação!</h1>
-      <p>Sua resposta foi registrada com sucesso e contribuirá para o desenvolvimento e a análise do Projeto Integrador MaisHoras.</p>
+      <section id="confirmation" class="confirmation" tabindex="-1" hidden aria-labelledby="confirmation-title">
+        <span class="confirmation-check" aria-hidden="true">✓</span>
+        <div>
+          <p id="confirmation-title" class="confirmation-label">Inscrição confirmada</p>
+          <strong id="confirmation-name"></strong>
+          <p id="confirmation-position"></p>
+          <small>Registrada em <time id="confirmation-time"></time></small>
+        </div>
+      </section>
+
+      <div id="already-message" class="already-message" hidden>
+        <strong>Você já realizou sua inscrição neste racha.</strong>
+        <span>Os dados confirmados neste navegador aparecem acima.</span>
+      </div>
+    </section>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div><span class="step-number">02</span><h2 id="overview-title">Visão geral</h2></div>
+        <button id="refresh-button" class="icon-button" type="button" aria-label="Atualizar lista" title="Atualizar lista">↻</button>
+      </div>
+      <div class="stat-grid">
+        <article><span class="stat-icon keeper">G</span><div><strong id="stat-keepers">0/4</strong><small>Goleiros</small></div></article>
+        <article><span class="stat-icon starter">T</span><div><strong id="stat-starters">0/20</strong><small id="starter-vacancies">20 vagas</small></div></article>
+        <article><span class="stat-icon reserve">R</span><div><strong id="stat-reserves">0/4</strong><small>Reservas</small></div></article>
+        <article><span class="stat-icon waiting">E</span><div><strong id="stat-waiting">0</strong><small>Na espera</small></div></article>
+      </div>
+      <p id="last-sync" class="last-sync" aria-live="polite">Buscando lista...</p>
+    </section>
+
+    <section class="lists-section" aria-labelledby="lists-title">
+      <div class="section-heading"><div><span class="step-number">03</span><h2 id="lists-title">Jogadores inscritos</h2></div></div>
+      <div class="lists-grid">
+        <article class="list-card keeper-card">
+          <header><div><span class="list-symbol">🧤</span><h3>Goleiros</h3></div><strong id="keepers-count">0/4</strong></header>
+          <ol id="keepers-list" class="player-list"></ol>
+        </article>
+        <article class="list-card starter-card">
+          <header><div><span class="list-symbol">⚽</span><h3>Titulares</h3></div><strong id="starters-count">0/20</strong></header>
+          <ol id="starters-list" class="player-list"></ol>
+        </article>
+        <article class="list-card reserve-card">
+          <header><div><span class="list-symbol">🟡</span><h3>Reservas</h3></div><strong id="reserves-count">0/4</strong></header>
+          <ol id="reserves-list" class="player-list"></ol>
+        </article>
+        <article class="list-card waiting-card">
+          <header><div><span class="list-symbol">⏳</span><h3>Lista de espera</h3></div><strong id="waiting-count">0</strong></header>
+          <ol id="waiting-list" class="player-list"></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="share-card" aria-labelledby="share-title">
+      <div><span class="step-number">04</span><h2 id="share-title">Leve a lista para o grupo</h2><p>Os dados são atualizados diretamente do servidor antes de compartilhar.</p></div>
+      <div class="share-actions">
+        <button id="share-button" class="primary-button" type="button">Compartilhar lista</button>
+        <button id="copy-button" class="secondary-button" type="button">Copiar lista</button>
+      </div>
+      <p id="share-feedback" class="action-feedback" role="status"></p>
     </section>
   </main>
 
-  <footer><span>MaisHoras</span><span>Pesquisa acadêmica · Projeto Integrador</span></footer>
+  <footer><span>Futeboleiros OFC</span><span>Ordem garantida pelo servidor · Atualização em tempo real</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script src="./app.js"></script>

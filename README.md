@@ -1,49 +1,35 @@
-# MaisHoras — Pesquisa sobre Extensão Universitária
+# Futeboleiros OFC — Lista de Inscrição do Racha
 
-O **MaisHoras** é um formulário de pesquisa acadêmica desenvolvido como parte de um Projeto Integrador.
+Sistema web para substituir a lista manual compartilhada no WhatsApp. Os jogadores acompanham a lista em tempo real, digitam o nome e recebem a próxima posição disponível, definida de forma atômica pelo PostgreSQL.
 
-A pesquisa tem como objetivo compreender as principais dificuldades enfrentadas pelos estudantes durante o cumprimento das atividades de extensão universitária.
+## Acesso
 
-## Acesse o formulário
+**[Abrir a lista do Futeboleiros OFC](https://pedrobatista2024.github.io/FORMUL-RIO-MAIS-HORAS/)**
 
-O formulário está disponível publicamente pelo GitHub Pages:
+## Regras da lista
 
-**[Responder à pesquisa MaisHoras](https://pedrobatista2024.github.io/FORMUL-RIO-MAIS-HORAS/)**
+- Até 4 goleiros, gerenciados exclusivamente pelo administrador;
+- jogadores de linha 1 a 20 ficam como titulares;
+- jogadores 21 a 24 ficam como reservas;
+- jogadores a partir do 25º entram na lista de espera;
+- remoções promovem automaticamente os próximos jogadores ativos;
+- a ordem e o horário oficial são definidos pelo banco, não pelo celular.
 
-## Para que serve
+## Recursos
 
-As respostas coletadas ajudam a identificar questões como:
+- inscrição rápida pelo celular;
+- confirmação com categoria, posição e horário;
+- atualização automática da lista;
+- proteção contra inscrição duplicada acidental no navegador;
+- compartilhamento nativo e cópia formatada para WhatsApp;
+- área administrativa protegida por Supabase Auth;
+- histórico preservado por soft delete;
+- suporte a diferentes edições do racha.
 
-- dificuldade para encontrar oportunidades de extensão;
-- falta de atividades relacionadas à área de formação;
-- incompatibilidade entre atividades e horários dos estudantes;
-- dúvidas sobre a quantidade de horas necessárias;
-- problemas no registro de presença e participação;
-- demora na emissão de certificados;
-- dificuldades para comprovar e validar as horas junto à faculdade.
+## Páginas
 
-Essas informações serão utilizadas para análise acadêmica, validação das hipóteses do projeto e definição das funcionalidades prioritárias da plataforma MaisHoras.
+- `index.html`: lista e inscrição pública;
+- `admin.html`: painel restrito do administrador;
+- `tests/concurrency-test.html`: teste controlado de 30 inscrições simultâneas.
 
-## Sobre o formulário
-
-O formulário contém dez perguntas objetivas e leva aproximadamente três minutos para ser respondido.
-
-Ele foi desenvolvido para funcionar em computadores, tablets e celulares, oferecendo:
-
-- interface simples e responsiva;
-- indicador de progresso;
-- validação das perguntas obrigatórias;
-- confirmação após o envio;
-- proteção contra envios duplicados acidentais no mesmo navegador.
-
-## Privacidade
-
-A participação é anônima. O formulário não solicita informações pessoais como nome, CPF, matrícula, telefone, endereço ou e-mail.
-
-As respostas são utilizadas exclusivamente para fins de estudo e análise do Projeto Integrador MaisHoras.
-
-## Projeto MaisHoras
-
-O MaisHoras busca estudar uma solução centralizada para que estudantes possam encontrar oportunidades de extensão, realizar inscrições, registrar presença e acessar certificados de maneira mais simples e organizada.
-
-Este formulário representa a etapa de pesquisa e levantamento das necessidades dos estudantes.
+As instruções privadas de configuração do banco permanecem no arquivo local `SUPABASE_SETUP.md`, que não é publicado pelo repositório.
