@@ -22,6 +22,9 @@ create table if not exists public.inscricoes (
   removed_by uuid references auth.users(id),
   check ((active and removed_at is null and removed_by is null) or (not active and removed_at is not null and removed_by is not null))
 );
+alter table public.inscricoes add column if not exists pagamento text not null default 'pendente';
+alter table public.inscricoes drop constraint if exists inscricoes_pagamento_check;
+alter table public.inscricoes add constraint inscricoes_pagamento_check check (pagamento in ('pendente', 'pago'));
 create index if not exists inscricoes_fila_ativa on public.inscricoes (racha_id, ordem) where active;
 
 create table if not exists public.goleiros (
@@ -35,6 +38,8 @@ create table if not exists public.goleiros (
   removed_by uuid references auth.users(id),
   check ((active and removed_at is null and removed_by is null) or (not active and removed_at is not null and removed_by is not null))
 );
+drop function if exists public.admin_alterar_pagamento_goleiro(uuid,text);
+alter table public.goleiros drop column if exists pagamento;
 create index if not exists goleiros_ativos on public.goleiros (racha_id, ordem) where active;
 
 create table if not exists public.admin_users (
@@ -106,7 +111,7 @@ begin
     return jsonb_build_object('racha', null, 'listas', jsonb_build_object('goleiros','[]'::jsonb,'titulares','[]'::jsonb,'reservas','[]'::jsonb,'espera','[]'::jsonb), 'consultado_em', clock_timestamp());
   end if;
   with fila as (
-    select nome, row_number() over (order by ordem)::int as posicao_geral
+    select nome, pagamento, row_number() over (order by ordem)::int as posicao_geral
     from public.inscricoes where racha_id = v_racha.id and active
   ), keeper_list as (
     select nome, row_number() over (order by ordem)::int as posicao
@@ -116,9 +121,9 @@ begin
     'racha', jsonb_build_object('id', v_racha.id, 'nome', v_racha.nome, 'status', v_racha.status),
     'listas', jsonb_build_object(
       'goleiros', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'posicao', posicao) order by posicao) from keeper_list), '[]'::jsonb),
-      'titulares', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'posicao', posicao_geral) order by posicao_geral) from fila where posicao_geral <= 20), '[]'::jsonb),
-      'reservas', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'posicao', posicao_geral - 20) order by posicao_geral) from fila where posicao_geral between 21 and 24), '[]'::jsonb),
-      'espera', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'posicao', posicao_geral - 24) order by posicao_geral) from fila where posicao_geral >= 25), '[]'::jsonb)
+      'titulares', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'pagamento', pagamento, 'posicao', posicao_geral) order by posicao_geral) from fila where posicao_geral <= 20), '[]'::jsonb),
+      'reservas', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'pagamento', pagamento, 'posicao', posicao_geral - 20) order by posicao_geral) from fila where posicao_geral between 21 and 24), '[]'::jsonb),
+      'espera', coalesce((select jsonb_agg(jsonb_build_object('nome', nome, 'pagamento', pagamento, 'posicao', posicao_geral - 24) order by posicao_geral) from fila where posicao_geral >= 25), '[]'::jsonb)
     ), 'consultado_em', clock_timestamp()) into v_result;
   return v_result;
 end $$;
@@ -152,7 +157,7 @@ begin
   select * into v_racha from public.rachas where atual limit 1;
   if v_racha.id is null then raise exception 'RACHA_INDISPONIVEL'; end if;
   with fila as (
-    select id, nome, ordem, created_at, row_number() over (order by ordem)::int as posicao_geral
+    select id, nome, ordem, created_at, pagamento, row_number() over (order by ordem)::int as posicao_geral
     from public.inscricoes where racha_id = v_racha.id and active
   ), keeper_list as (
     select id, nome, ordem, created_at, row_number() over (order by ordem)::int as posicao
@@ -206,6 +211,20 @@ begin
   insert into public.goleiros (racha_id, nome) values (v_racha_id, v_nome) returning id into v_id; return v_id;
 end $$;
 
+create or replace function public.admin_adicionar_inscricao(p_nome text)
+returns uuid language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_racha_id uuid; v_nome text; v_id uuid;
+begin
+  if not public.usuario_e_admin() then raise exception 'ACESSO_NEGADO'; end if;
+  v_nome := regexp_replace(btrim(coalesce(p_nome,'')), '[[:space:]]+', ' ', 'g');
+  if char_length(v_nome) < 2 or char_length(v_nome) > 80 or v_nome ~ '[[:cntrl:]]' then raise exception 'NOME_INVALIDO'; end if;
+  select id into v_racha_id from public.rachas where atual limit 1;
+  if v_racha_id is null then raise exception 'RACHA_INDISPONIVEL'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(v_racha_id::text, 0));
+  insert into public.inscricoes (racha_id, nome) values (v_racha_id, v_nome) returning id into v_id;
+  return v_id;
+end $$;
+
 create or replace function public.admin_editar_goleiro(p_goleiro_id uuid, p_nome text)
 returns void language plpgsql security definer set search_path = public, pg_temp as $$
 declare v_nome text;
@@ -237,24 +256,40 @@ begin
   if not found then raise exception 'INSCRICAO_INDISPONIVEL'; end if;
 end $$;
 
+create or replace function public.admin_alterar_pagamento(p_inscricao_id uuid, p_pagamento text)
+returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not public.usuario_e_admin() then raise exception 'ACESSO_NEGADO'; end if;
+  if p_pagamento not in ('pendente', 'pago') then raise exception 'PAGAMENTO_INVALIDO'; end if;
+  update public.inscricoes i
+  set pagamento = p_pagamento
+  where i.id = p_inscricao_id and i.active
+    and exists (select 1 from public.rachas r where r.id = i.racha_id and r.atual);
+  if not found then raise exception 'INSCRICAO_INDISPONIVEL'; end if;
+end $$;
+
 revoke all on function public.obter_lista_publica() from public;
 revoke all on function public.realizar_inscricao(text) from public;
 revoke all on function public.obter_painel_admin() from public;
 revoke all on function public.admin_alterar_status_racha(uuid,text) from public;
 revoke all on function public.admin_criar_racha(text) from public;
 revoke all on function public.admin_adicionar_goleiro(text) from public;
+revoke all on function public.admin_adicionar_inscricao(text) from public;
 revoke all on function public.admin_editar_goleiro(uuid,text) from public;
 revoke all on function public.admin_remover_goleiro(uuid) from public;
 revoke all on function public.admin_remover_inscricao(uuid) from public;
+revoke all on function public.admin_alterar_pagamento(uuid,text) from public;
 grant execute on function public.obter_lista_publica() to anon, authenticated;
 grant execute on function public.realizar_inscricao(text) to anon, authenticated;
 grant execute on function public.obter_painel_admin() to authenticated;
 grant execute on function public.admin_alterar_status_racha(uuid,text) to authenticated;
 grant execute on function public.admin_criar_racha(text) to authenticated;
 grant execute on function public.admin_adicionar_goleiro(text) to authenticated;
+grant execute on function public.admin_adicionar_inscricao(text) to authenticated;
 grant execute on function public.admin_editar_goleiro(uuid,text) to authenticated;
 grant execute on function public.admin_remover_goleiro(uuid) to authenticated;
 grant execute on function public.admin_remover_inscricao(uuid) to authenticated;
+grant execute on function public.admin_alterar_pagamento(uuid,text) to authenticated;
 
 insert into public.rachas (nome, status, atual)
 select 'Racha 01', 'fechado', true where not exists (select 1 from public.rachas);

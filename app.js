@@ -52,7 +52,12 @@
       const item = document.createElement("li");
       const position = document.createElement("span"); position.className = "player-position"; position.textContent = player.posicao;
       const name = document.createElement("span"); name.className = "player-name"; name.textContent = player.nome;
-      item.append(position, name); list.append(item);
+      item.append(position, name);
+      if (player.pagamento) {
+        const payment = document.createElement("span"); payment.className = `payment-badge ${player.pagamento === "pago" ? "paid" : "pending"}`;
+        payment.textContent = player.pagamento === "pago" ? "Pago" : "Pendente"; item.append(payment);
+      }
+      list.append(item);
     });
   }
 
@@ -144,7 +149,7 @@
     const lists = data.listas || emptyLists();
     const section = (icon, title, items, max) => {
       const count = max ? `${items.length}/${max}` : items.length;
-      const names = items.length ? items.map((p, i) => `${i + 1}. ${p.nome}`).join("\n") : "— Nenhum nome —";
+      const names = items.length ? items.map((p, i) => `${i + 1}. ${p.nome}${p.pagamento ? ` — ${p.pagamento === "pago" ? "PAGO" : "PENDENTE"}` : ""}`).join("\n") : "— Nenhum nome —";
       return `${icon} ${title} — ${count}\n\n${names}`;
     };
     return [`FUTEBOLEROS OFC ⚽`, data.racha?.nome || "Lista do racha", section("🧤", "GOLEIROS", lists.goleiros, 4), section("⚽", "TITULARES", lists.titulares, 20), section("🟡", "RESERVAS", lists.reservas, 4), section("⏳", "LISTA DE ESPERA", lists.espera), `Lista atualizada em:\n${formatTime(data.consultado_em, false)}`].join("\n\n");

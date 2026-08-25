@@ -95,6 +95,9 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .player-list li:last-child { border-bottom: 0; }
 .player-position { display: grid; flex: 0 0 auto; place-items: center; width: 29px; height: 29px; border-radius: 8px; color: var(--muted); background: #f1f4f2; font-size: .72rem; font-weight: 800; }
 .player-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.payment-badge { flex: 0 0 auto; margin-left: auto; padding: 5px 7px; border-radius: 7px; font-size: .62rem; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; }
+.payment-badge.paid { color: #12663a; background: #dcf5e6; }
+.payment-badge.pending { color: #8a5a00; background: #fff0c2; }
 .player-list .empty-item { justify-content: center; min-height: 70px; color: #89948d; font-size: .82rem; text-align: center; }
 .keeper-card { border-top: 4px solid #4bb5d8; }.starter-card { border-top: 4px solid var(--field); }
 .reserve-card { border-top: 4px solid #e7c234; }.waiting-card { border-top: 4px solid #9278bd; }

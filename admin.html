@@ -62,6 +62,11 @@
 
         <section class="admin-card players-admin">
           <div class="admin-section-title"><div><p class="kicker">Fila ativa</p><h2>Jogadores de linha</h2></div><button id="admin-refresh" class="icon-button" type="button" aria-label="Atualizar">↻</button></div>
+          <form id="player-form" class="inline-admin-form">
+            <label for="admin-player-name">Adicionar jogador</label>
+            <div><input id="admin-player-name" maxlength="80" placeholder="Nome do jogador" required><button class="primary-button" type="submit">Adicionar</button></div>
+            <small>A posição será definida automaticamente pela ordem da fila.</small>
+          </form>
           <div id="admin-players" class="admin-player-groups"></div>
         </section>
       </div>

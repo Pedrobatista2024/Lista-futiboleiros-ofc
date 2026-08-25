@@ -4,7 +4,7 @@ Sistema web para substituir a lista manual compartilhada no WhatsApp. Os jogador
 
 ## Acesso
 
-**[Abrir a lista do Futeboleiros OFC](https://pedrobatista2024.github.io/FORMUL-RIO-MAIS-HORAS/)**
+**[Abrir a lista do Futeboleiros OFC](https://pedrobatista2024.github.io/lista-futiboleiros-ofc/)**
 
 ## Regras da lista
 
@@ -23,7 +23,9 @@ Sistema web para substituir a lista manual compartilhada no WhatsApp. Os jogador
 - proteção contra inscrição duplicada acidental no navegador;
 - compartilhamento nativo e cópia formatada para WhatsApp;
 - área administrativa protegida por Supabase Auth;
+- inclusão administrativa de jogadores sem limite, mantendo a ordem automática;
 - histórico preservado por soft delete;
+- status de pagamento público (`pago` ou `pendente`), alterado somente pelo administrador;
 - suporte a diferentes edições do racha.
 
 ## Páginas

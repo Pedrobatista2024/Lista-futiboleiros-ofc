@@ -45,8 +45,11 @@
         const info = document.createElement("div"); info.className = "admin-player-info";
         const pos = document.createElement("span"); pos.className = "admin-position"; pos.textContent = player.posicao;
         const copy = document.createElement("div"); copy.className = "management-name"; copy.textContent = player.nome;
-        const meta = document.createElement("small"); meta.className = "management-meta"; meta.textContent = `Ordem ${player.ordem} · ${formatTime(player.created_at)}`; copy.append(meta); info.append(pos, copy);
-        row.append(info, miniButton("Remover", "remove-player", player.id, "remove")); section.append(row);
+        const meta = document.createElement("small"); meta.className = "management-meta"; meta.textContent = `Pagamento: ${player.pagamento === "pago" ? "pago" : "pendente"} · Ordem ${player.ordem} · ${formatTime(player.created_at)}`; copy.append(meta); info.append(pos, copy);
+        const actions = document.createElement("div"); actions.className = "mini-actions";
+        actions.append(miniButton(player.pagamento === "pago" ? "Marcar pendente" : "Marcar pago", "toggle-payment", player.id, player.pagamento === "pago" ? "paid" : "pending"));
+        actions.append(miniButton("Remover", "remove-player", player.id, "remove"));
+        row.append(info, actions); section.append(row);
       }); root.append(section);
     });
   }
@@ -88,6 +91,14 @@
     try { await rpc("admin_adicionar_goleiro", { p_nome: name }); input.value = ""; await loadDashboard(); }
     catch (error) { showAlert(error.message?.includes("LIMITE_GOLEIROS") ? "O limite de quatro goleiros foi atingido." : "Não foi possível adicionar o goleiro."); }
   });
+  document.querySelector("#player-form").addEventListener("submit", async (event) => {
+    event.preventDefault(); const input = document.querySelector("#admin-player-name"); const name = normalize(input.value);
+    if (name.length < 2) { showAlert("Digite um nome com pelo menos 2 caracteres."); input.focus(); return; }
+    const button = event.target.querySelector("button"); button.disabled = true; button.textContent = "Adicionando...";
+    try { await rpc("admin_adicionar_inscricao", { p_nome: name }); input.value = ""; await loadDashboard(); }
+    catch { showAlert("Não foi possível adicionar o jogador."); }
+    finally { button.disabled = false; button.textContent = "Adicionar"; }
+  });
   document.querySelector("#admin-keepers").addEventListener("click", async (event) => {
     const button = event.target.closest("[data-action]"); if (!button) return; const keeper = state.data.goleiros.find((item) => item.id === button.dataset.id); if (!keeper) return;
     if (button.dataset.action === "edit-keeper") {
@@ -98,8 +109,15 @@
     }
   });
   document.querySelector("#admin-players").addEventListener("click", async (event) => {
-    const button = event.target.closest('[data-action="remove-player"]'); if (!button) return;
+    const button = event.target.closest('[data-action]'); if (!button) return;
     const all = [...state.data.listas.titulares, ...state.data.listas.reservas, ...state.data.listas.espera]; const player = all.find((item) => item.id === button.dataset.id); if (!player) return;
+    if (button.dataset.action === "toggle-payment") {
+      const nextStatus = player.pagamento === "pago" ? "pendente" : "pago";
+      try { await rpc("admin_alterar_pagamento", { p_inscricao_id: player.id, p_pagamento: nextStatus }); await loadDashboard(); }
+      catch { showAlert("Não foi possível alterar o pagamento."); }
+      return;
+    }
+    if (button.dataset.action !== "remove-player") return;
     if (!await confirmAction("Remover jogador?", `${player.nome} será removido. Os jogadores seguintes serão promovidos automaticamente, preservando a ordem original.`)) return;
     try { await rpc("admin_remover_inscricao", { p_inscricao_id: player.id }); await loadDashboard(); } catch { showAlert("Não foi possível remover o jogador."); }
   });

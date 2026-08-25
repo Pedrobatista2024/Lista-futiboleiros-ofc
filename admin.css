@@ -28,9 +28,11 @@
 .management-list .empty-admin { display: block; padding: 30px 4px; color: var(--muted); text-align: center; }
 .management-name { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
 .management-meta { display: block; margin-top: 2px; color: var(--muted); font-size: .7rem; font-weight: 400; }
-.mini-actions { display: flex; gap: 6px; }
+.mini-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .mini-button { min-height: 34px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--field-dark); background: white; font-size: .7rem; font-weight: 800; }
 .mini-button.remove { color: var(--danger); }
+.mini-button.paid { color: #12663a; border-color: #add9bd; background: #effaf3; }
+.mini-button.pending { color: #855900; border-color: #ead38e; background: #fff9e6; }
 .admin-player-groups { margin-top: 17px; }
 .admin-group { margin-top: 18px; }
 .admin-group:first-child { margin-top: 0; }
