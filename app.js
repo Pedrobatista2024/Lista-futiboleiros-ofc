@@ -10,8 +10,7 @@
     signup: document.querySelector("#signup-button"), alert: document.querySelector("#global-alert"),
     confirmation: document.querySelector("#confirmation"), already: document.querySelector("#already-message"),
     status: document.querySelector("#status-badge"), rachaName: document.querySelector("#racha-name"),
-    refresh: document.querySelector("#refresh-button"), share: document.querySelector("#share-button"),
-    copy: document.querySelector("#copy-button"), feedback: document.querySelector("#share-feedback")
+    refresh: document.querySelector("#refresh-button")
   };
 
   function emptyLists() { return { goleiros: [], titulares: [], reservas: [], espera: [] }; }
@@ -145,37 +144,6 @@
     } finally { setSignupLoading(false); }
   });
 
-  function buildShareText(data) {
-    const lists = data.listas || emptyLists();
-    const section = (icon, title, items, max) => {
-      const count = max ? `${items.length}/${max}` : items.length;
-      const names = items.length ? items.map((p, i) => `${i + 1}. ${p.nome}${p.pagamento ? ` — ${p.pagamento === "pago" ? "PAGO" : "PENDENTE"}` : ""}`).join("\n") : "— Nenhum nome —";
-      return `${icon} ${title} — ${count}\n\n${names}`;
-    };
-    return [`FUTEBOLEROS OFC ⚽`, data.racha?.nome || "Lista do racha", section("🧤", "GOLEIROS", lists.goleiros, 4), section("⚽", "TITULARES", lists.titulares, 20), section("🟡", "RESERVAS", lists.reservas, 4), section("⏳", "LISTA DE ESPERA", lists.espera), `Lista atualizada em:\n${formatTime(data.consultado_em, false)}`].join("\n\n");
-  }
-  async function freshShareText() {
-    const { data, error } = await state.client.rpc("obter_lista_publica");
-    if (error) throw error; return buildShareText(data);
-  }
-  async function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    const area = document.createElement("textarea"); area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
-    document.body.append(area); area.select(); document.execCommand("copy"); area.remove();
-  }
-  el.copy.addEventListener("click", async () => {
-    el.feedback.textContent = "Atualizando lista...";
-    try { await copyText(await freshShareText()); el.feedback.textContent = "Lista copiada!"; }
-    catch (error) { console.error(error); el.feedback.textContent = "Não foi possível copiar a lista."; }
-  });
-  el.share.addEventListener("click", async () => {
-    el.feedback.textContent = "Atualizando lista...";
-    try {
-      const text = await freshShareText();
-      if (navigator.share) { await navigator.share({ title: "Futeboleiros OFC", text }); el.feedback.textContent = "Lista compartilhada."; }
-      else { await copyText(text); el.feedback.textContent = "Lista copiada para a área de transferência."; }
-    } catch (error) { if (error?.name !== "AbortError") { console.error(error); el.feedback.textContent = "Não foi possível compartilhar a lista."; } else el.feedback.textContent = ""; }
-  });
   el.refresh.addEventListener("click", () => loadList());
   window.addEventListener("beforeunload", () => { if (state.channel) state.client.removeChannel(state.channel); });
 

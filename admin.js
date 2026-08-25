@@ -122,6 +122,50 @@
     try { await rpc("admin_remover_inscricao", { p_inscricao_id: player.id }); await loadDashboard(); } catch { showAlert("Não foi possível remover o jogador."); }
   });
   document.querySelector("#admin-refresh").addEventListener("click", loadDashboard);
+  function formatShareTime(value) {
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date(value)).replace(",", " às");
+  }
+  function buildShareText(data) {
+    const lists = data.listas || { goleiros: [], titulares: [], reservas: [], espera: [] };
+    const section = (icon, title, items, max) => {
+      const count = max ? `${items.length}/${max}` : items.length;
+      const names = items.length
+        ? items.map((player, index) => `${index + 1}. ${player.nome}${player.pagamento ? ` — ${player.pagamento === "pago" ? "PAGO" : "PENDENTE"}` : ""}`).join("\n")
+        : "— Nenhum nome —";
+      return `${icon} ${title} — ${count}\n\n${names}`;
+    };
+    return [
+      "FUTEBOLEROS OFC ⚽", data.racha?.nome || "Lista do racha",
+      section("🧤", "GOLEIROS", lists.goleiros, 4),
+      section("⚽", "TITULARES", lists.titulares, 20),
+      section("🟡", "RESERVAS", lists.reservas, 4),
+      section("⏳", "LISTA DE ESPERA", lists.espera),
+      `Lista atualizada em:\n${formatShareTime(data.consultado_em)}`
+    ].join("\n\n");
+  }
+  async function getFreshShareText() { return buildShareText(await rpc("obter_lista_publica")); }
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const area = document.createElement("textarea"); area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.append(area); area.select(); document.execCommand("copy"); area.remove();
+  }
+  const shareFeedback = document.querySelector("#admin-share-feedback");
+  document.querySelector("#admin-copy-button").addEventListener("click", async () => {
+    shareFeedback.textContent = "Atualizando lista...";
+    try { await copyText(await getFreshShareText()); shareFeedback.textContent = "Lista copiada!"; }
+    catch (error) { console.error(error); shareFeedback.textContent = "Não foi possível copiar a lista."; }
+  });
+  document.querySelector("#admin-share-button").addEventListener("click", async () => {
+    shareFeedback.textContent = "Atualizando lista...";
+    try {
+      const text = await getFreshShareText();
+      if (navigator.share) { await navigator.share({ title: "Futeboleiros OFC", text }); shareFeedback.textContent = "Lista compartilhada."; }
+      else { await copyText(text); shareFeedback.textContent = "Lista copiada para a área de transferência."; }
+    } catch (error) {
+      if (error?.name === "AbortError") shareFeedback.textContent = "";
+      else { console.error(error); shareFeedback.textContent = "Não foi possível compartilhar a lista."; }
+    }
+  });
   async function init() {
     if (!config.SUPABASE_URL || !config.SUPABASE_PUBLISHABLE_KEY) { showAlert("Configuração do Supabase ausente."); return; }
     state.client = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });

@@ -21,7 +21,7 @@ Sistema web para substituir a lista manual compartilhada no WhatsApp. Os jogador
 - confirmação com categoria, posição e horário;
 - atualização automática da lista;
 - proteção contra inscrição duplicada acidental no navegador;
-- compartilhamento nativo e cópia formatada para WhatsApp;
+- compartilhamento administrativo e cópia formatada para WhatsApp, incluindo pagamentos;
 - área administrativa protegida por Supabase Auth;
 - inclusão administrativa de jogadores sem limite, mantendo a ordem automática;
 - histórico preservado por soft delete;
