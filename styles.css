@@ -61,11 +61,27 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 
 .confirmation { display: flex; gap: 14px; margin-top: 18px; padding: 17px; border: 1px solid #addaba; border-radius: 14px; background: #f0faf3; }
 .confirmation:focus { outline: none; }
+.confirmation-content { min-width: 0; flex: 1; }
 .confirmation-check { display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: white; background: var(--field); font-weight: 800; }
 .confirmation-label { margin: 0 0 4px; color: var(--field-dark); font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .confirmation strong { display: block; font: 800 1.1rem Manrope, sans-serif; }
 .confirmation p { margin: 3px 0; font-weight: 700; }
 .confirmation small { color: var(--muted); }
+.pix-card { margin-top: 17px; padding: 16px; border: 1px solid #c9ddcf; border-radius: 12px; background: white; }
+.confirmation .pix-title { margin: 0 0 5px; color: var(--field-dark); font: 800 1rem Manrope, sans-serif; }
+.confirmation .pix-guidance { margin: 0; color: var(--muted); font-size: .82rem; font-weight: 600; line-height: 1.45; }
+.pix-key-row { display: grid; gap: 10px; margin-top: 14px; }
+.pix-key-row > div { min-width: 0; padding: 11px 12px; border-radius: 10px; background: #f1f6f2; }
+.pix-key-row span, .pix-details dt { display: block; margin-bottom: 3px; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+.pix-key-row strong { overflow-wrap: anywhere; font: 800 .88rem "DM Sans", sans-serif; }
+.copy-pix-button { min-height: 46px; padding: 10px 14px; border: 0; border-radius: 10px; color: white; background: var(--field-dark); font-size: .76rem; font-weight: 800; text-transform: uppercase; }
+.copy-pix-button:hover { background: var(--field); }
+.copy-pix-button:focus-visible { outline: 3px solid rgba(19,138,75,.25); outline-offset: 2px; }
+.pix-details { display: grid; gap: 9px; margin: 13px 0 0; }
+.pix-details div { min-width: 0; }
+.pix-details dd { margin: 0; overflow-wrap: anywhere; font-size: .82rem; font-weight: 700; }
+.confirmation .pix-warning { margin: 14px 0 0; padding: 11px 12px; border-left: 4px solid #e0aa19; border-radius: 7px; color: #684c00; background: #fff8dc; font-size: .8rem; line-height: 1.45; }
+.copy-pix-feedback { min-height: 1.2em; margin: 7px 0 0 !important; color: var(--field-dark); font-size: .75rem; font-weight: 700 !important; }
 .already-message { display: grid; gap: 3px; margin-top: 10px; padding-left: 50px; color: var(--muted); font-size: .78rem; }
 .already-message strong { color: var(--ink); }
 
@@ -114,6 +130,8 @@ footer span:first-child { color: var(--ink); font-weight: 800; }
   .signup-card, .overview, .share-card { padding: 28px; }
   .input-row { grid-template-columns: minmax(0, 1fr) auto; }
   .input-row button { min-width: 190px; }
+  .pix-key-row { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+  .pix-details { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .share-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }

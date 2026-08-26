@@ -101,6 +101,17 @@
     if (!restored) el.confirmation.focus({ preventScroll: true });
   }
 
+  async function copyPixKey() {
+    const pixKey = document.querySelector("#pix-key").textContent.trim();
+    const feedback = document.querySelector("#copy-pix-feedback");
+    try {
+      await navigator.clipboard.writeText(pixKey);
+      feedback.textContent = "Chave Pix copiada!";
+    } catch {
+      feedback.textContent = "Não foi possível copiar automaticamente. Selecione e copie a chave acima.";
+    }
+  }
+
   async function loadList({ quiet = false } = {}) {
     if (!quiet) el.refresh.classList.add("rotating");
     const { data, error } = await state.client.rpc("obter_lista_publica");
@@ -145,6 +156,7 @@
   });
 
   el.refresh.addEventListener("click", () => loadList());
+  document.querySelector("#copy-pix-button").addEventListener("click", copyPixKey);
   window.addEventListener("beforeunload", () => { if (state.channel) state.client.removeChannel(state.channel); });
 
   async function init() {
