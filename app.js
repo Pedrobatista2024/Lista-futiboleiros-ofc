@@ -97,6 +97,7 @@
     document.querySelector("#confirmation-name").textContent = data.nome;
     document.querySelector("#confirmation-position").textContent = `${categoryLabel(data.categoria)} — posição ${data.posicao}`;
     const time = document.querySelector("#confirmation-time"); time.textContent = formatTime(data.created_at); time.dateTime = data.created_at;
+    document.querySelector("#pix-card").hidden = !["titular", "reserva"].includes(data.categoria);
     el.confirmation.hidden = false; el.already.hidden = !restored;
     if (!restored) el.confirmation.focus({ preventScroll: true });
   }
