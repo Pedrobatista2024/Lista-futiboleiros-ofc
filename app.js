@@ -102,15 +102,37 @@
     if (!restored) el.confirmation.focus({ preventScroll: true });
   }
 
+  function copyTextFallback(text) {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    field.style.pointerEvents = "none";
+    document.body.append(field);
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    const copied = document.execCommand("copy");
+    field.remove();
+    return copied;
+  }
+
   async function copyPixKey() {
     const pixKey = document.querySelector("#pix-key").textContent.trim();
     const feedback = document.querySelector("#copy-pix-feedback");
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(pixKey);
-      feedback.textContent = "Chave Pix copiada!";
-    } catch {
-      feedback.textContent = "Não foi possível copiar automaticamente. Selecione e copie a chave acima.";
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(pixKey);
+        copied = true;
+      } else {
+        copied = copyTextFallback(pixKey);
+      }
+    } catch (error) {
+      console.warn("API de cópia indisponível:", error);
+      copied = copyTextFallback(pixKey);
     }
+    feedback.textContent = copied ? "Chave Pix copiada!" : "Toque e segure a chave acima para copiá-la.";
   }
 
   async function loadList({ quiet = false } = {}) {
