@@ -62,14 +62,16 @@
 
   function render() {
     const { goleiros, titulares, reservas, espera } = state.lists;
-    const counts = [["keepers", goleiros.length, 4], ["starters", titulares.length, 20], ["reserves", reservas.length, 4]];
+    const teams = state.racha?.numero_times || 4;
+    const starterLimit = teams * 5;
+    const counts = [["keepers", goleiros.length, teams], ["starters", titulares.length, starterLimit], ["reserves", reservas.length, teams]];
     counts.forEach(([name, count, max]) => {
       document.querySelector(`#${name}-count`).textContent = `${count}/${max}`;
       document.querySelector(`#stat-${name}`).textContent = `${count}/${max}`;
     });
     document.querySelector("#waiting-count").textContent = espera.length;
     document.querySelector("#stat-waiting").textContent = espera.length;
-    const vacancies = Math.max(0, 20 - titulares.length);
+    const vacancies = Math.max(0, starterLimit - titulares.length);
     document.querySelector("#starter-vacancies").textContent = vacancies === 1 ? "1 vaga" : `${vacancies} vagas`;
     renderList("keepers-list", goleiros, "Nenhum goleiro definido.");
     renderList("starters-list", titulares, "Nenhum titular inscrito.");

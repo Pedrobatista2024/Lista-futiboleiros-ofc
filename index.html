@@ -88,9 +88,9 @@
         <button id="refresh-button" class="icon-button" type="button" aria-label="Atualizar lista" title="Atualizar lista">↻</button>
       </div>
       <div class="stat-grid">
-        <article><span class="stat-icon keeper">G</span><div><strong id="stat-keepers">0/4</strong><small>Goleiros</small></div></article>
-        <article><span class="stat-icon starter">T</span><div><strong id="stat-starters">0/20</strong><small id="starter-vacancies">20 vagas</small></div></article>
-        <article><span class="stat-icon reserve">R</span><div><strong id="stat-reserves">0/4</strong><small>Reservas</small></div></article>
+        <article><span class="stat-icon keeper">G</span><div><strong id="stat-keepers">0/—</strong><small>Goleiros</small></div></article>
+        <article><span class="stat-icon starter">T</span><div><strong id="stat-starters">0/—</strong><small id="starter-vacancies">Calculando vagas</small></div></article>
+        <article><span class="stat-icon reserve">R</span><div><strong id="stat-reserves">0/—</strong><small>Reservas</small></div></article>
         <article><span class="stat-icon waiting">E</span><div><strong id="stat-waiting">0</strong><small>Na espera</small></div></article>
       </div>
       <p id="last-sync" class="last-sync" aria-live="polite">Buscando lista...</p>
@@ -100,15 +100,15 @@
       <div class="section-heading"><div><span class="step-number">03</span><h2 id="lists-title">Jogadores inscritos</h2></div></div>
       <div class="lists-grid">
         <article class="list-card keeper-card">
-          <header><div><span class="list-symbol">🧤</span><h3>Goleiros</h3></div><strong id="keepers-count">0/4</strong></header>
+          <header><div><span class="list-symbol">🧤</span><h3>Goleiros</h3></div><strong id="keepers-count">0/—</strong></header>
           <ol id="keepers-list" class="player-list"></ol>
         </article>
         <article class="list-card starter-card">
-          <header><div><span class="list-symbol">⚽</span><h3>Titulares</h3></div><strong id="starters-count">0/20</strong></header>
+          <header><div><span class="list-symbol">⚽</span><h3>Titulares</h3></div><strong id="starters-count">0/—</strong></header>
           <ol id="starters-list" class="player-list"></ol>
         </article>
         <article class="list-card reserve-card">
-          <header><div><span class="list-symbol">🟡</span><h3>Reservas</h3></div><strong id="reserves-count">0/4</strong></header>
+          <header><div><span class="list-symbol">🟡</span><h3>Reservas</h3></div><strong id="reserves-count">0/—</strong></header>
           <ol id="reserves-list" class="player-list"></ol>
         </article>
         <article class="list-card waiting-card">

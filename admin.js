@@ -25,8 +25,10 @@
   }
   function renderKeepers() {
     const list = document.querySelector("#admin-keepers"); list.replaceChildren();
-    const keepers = state.data.goleiros || []; document.querySelector("#admin-keeper-count").textContent = `${keepers.length}/4`;
-    document.querySelector("#keeper-form button").disabled = keepers.length >= 4;
+    const keepers = state.data.goleiros || []; const limit = state.data.racha.numero_times;
+    document.querySelector("#admin-keeper-count").textContent = `${keepers.length}/${limit}`;
+    document.querySelector("#keeper-limit-label").textContent = `Máximo de ${limit}`;
+    document.querySelector("#keeper-form button").disabled = keepers.length >= limit;
     if (!keepers.length) { const li = document.createElement("li"); li.className = "empty-admin"; li.textContent = "Nenhum goleiro adicionado."; list.append(li); return; }
     keepers.forEach((keeper) => {
       const li = document.createElement("li"); const info = document.createElement("div"); info.className = "management-name"; info.textContent = keeper.nome;
@@ -57,6 +59,7 @@
     const racha = state.data.racha; document.querySelector("#admin-racha-name").textContent = racha.nome;
     document.querySelector("#admin-racha-status").textContent = racha.status === "aberto" ? "Inscrições abertas" : "Inscrições encerradas";
     document.querySelector("#toggle-racha").textContent = racha.status === "aberto" ? "Fechar inscrições" : "Abrir inscrições";
+    document.querySelector("#current-racha-teams").value = racha.numero_times;
     renderKeepers(); renderPlayers();
   }
   async function loadDashboard() {
@@ -82,14 +85,24 @@
   document.querySelector("#new-racha-button").addEventListener("click", () => { const form = document.querySelector("#new-racha-form"); form.hidden = !form.hidden; if (!form.hidden) document.querySelector("#new-racha-name").focus(); });
   document.querySelector("#new-racha-form").addEventListener("submit", async (event) => {
     event.preventDefault(); const name = normalize(document.querySelector("#new-racha-name").value); if (name.length < 2) return;
-    if (!await confirmAction("Criar nova edição?", "A edição atual será fechada. A nova edição será selecionada e começará com a lista vazia.")) return;
-    try { await rpc("admin_criar_racha", { p_nome: name }); event.target.reset(); event.target.hidden = true; await loadDashboard(); }
+    const teams = Number.parseInt(document.querySelector("#new-racha-teams").value, 10);
+    if (!Number.isInteger(teams) || teams < 2 || teams > 20) { showAlert("Informe um número de times entre 2 e 20."); return; }
+    if (!await confirmAction("Criar nova edição?", `A edição atual será fechada. A nova edição terá ${teams} times e começará com a lista vazia.`)) return;
+    try { await rpc("admin_criar_racha", { p_nome: name, p_numero_times: teams }); event.target.reset(); document.querySelector("#new-racha-teams").value = 4; event.target.hidden = true; await loadDashboard(); }
     catch { showAlert("Não foi possível criar a nova edição."); }
+  });
+  document.querySelector("#teams-form").addEventListener("submit", async (event) => {
+    event.preventDefault(); const teams = Number.parseInt(document.querySelector("#current-racha-teams").value, 10);
+    if (!Number.isInteger(teams) || teams < 2 || teams > 20) { showAlert("Informe um número de times entre 2 e 20."); return; }
+    if (teams === state.data.racha.numero_times) return;
+    if (!await confirmAction("Alterar número de times?", `A lista será recalculada para ${teams} times, preservando a ordem de todos os jogadores.`)) return;
+    try { await rpc("admin_alterar_numero_times", { p_racha_id: state.data.racha.id, p_numero_times: teams }); await loadDashboard(); }
+    catch (error) { showAlert(error.message?.includes("REMOVA_GOLEIROS_EXCEDENTES") ? `Remova os goleiros excedentes antes de reduzir para ${teams} times.` : "Não foi possível alterar o número de times."); }
   });
   document.querySelector("#keeper-form").addEventListener("submit", async (event) => {
     event.preventDefault(); const input = document.querySelector("#keeper-name"); const name = normalize(input.value); if (name.length < 2) return;
     try { await rpc("admin_adicionar_goleiro", { p_nome: name }); input.value = ""; await loadDashboard(); }
-    catch (error) { showAlert(error.message?.includes("LIMITE_GOLEIROS") ? "O limite de quatro goleiros foi atingido." : "Não foi possível adicionar o goleiro."); }
+    catch (error) { showAlert(error.message?.includes("LIMITE_GOLEIROS") ? `O limite de ${state.data.racha.numero_times} goleiros foi atingido.` : "Não foi possível adicionar o goleiro."); }
   });
   document.querySelector("#player-form").addEventListener("submit", async (event) => {
     event.preventDefault(); const input = document.querySelector("#admin-player-name"); const name = normalize(input.value);
@@ -127,6 +140,7 @@
   }
   function buildShareText(data) {
     const lists = data.listas || { goleiros: [], titulares: [], reservas: [], espera: [] };
+    const teams = data.racha?.numero_times || 4;
     const section = (icon, title, items, max) => {
       const count = max ? `${items.length}/${max}` : items.length;
       const names = items.length
@@ -136,9 +150,9 @@
     };
     return [
       "FUTEBOLEROS OFC ⚽", data.racha?.nome || "Lista do racha",
-      section("🧤", "GOLEIROS", lists.goleiros, 4),
-      section("⚽", "TITULARES", lists.titulares, 20),
-      section("🟡", "RESERVAS", lists.reservas, 4),
+      section("🧤", "GOLEIROS", lists.goleiros, teams),
+      section("⚽", "TITULARES", lists.titulares, teams * 5),
+      section("🟡", "RESERVAS", lists.reservas, teams),
       section("⏳", "LISTA DE ESPERA", lists.espera),
       `Lista atualizada em:\n${formatShareTime(data.consultado_em)}`,
       `Inscreva-se em:\n${new URL("./", window.location.href).href}`

@@ -45,8 +45,15 @@
         </div>
         <form id="new-racha-form" class="inline-admin-form" hidden>
           <label for="new-racha-name">Nome da nova edição</label>
-          <div><input id="new-racha-name" maxlength="80" placeholder="Ex.: Racha 02" required><button class="primary-button" type="submit">Criar e selecionar</button></div>
+          <div><input id="new-racha-name" maxlength="80" placeholder="Ex.: Domingo 06/09/2026" required></div>
+          <label for="new-racha-teams">Número de times</label>
+          <div><input id="new-racha-teams" type="number" min="2" max="20" value="4" inputmode="numeric" required><button class="primary-button" type="submit">Criar e selecionar</button></div>
           <small>A edição anterior será fechada e permanecerá no histórico do banco.</small>
+        </form>
+        <form id="teams-form" class="inline-admin-form">
+          <label for="current-racha-teams">Editar número de times desta lista</label>
+          <div><input id="current-racha-teams" type="number" min="2" max="20" inputmode="numeric" required><button class="secondary-button" type="submit">Atualizar times</button></div>
+          <small>Ao reduzir, remova primeiro os goleiros que excederem o novo limite.</small>
         </form>
       </section>
 
@@ -61,7 +68,7 @@
 
       <div class="admin-grid">
         <section class="admin-card">
-          <div class="admin-section-title"><div><p class="kicker">Máximo de 4</p><h2>Goleiros</h2></div><strong id="admin-keeper-count">0/4</strong></div>
+          <div class="admin-section-title"><div><p id="keeper-limit-label" class="kicker">Limite conforme os times</p><h2>Goleiros</h2></div><strong id="admin-keeper-count">0/—</strong></div>
           <form id="keeper-form" class="inline-admin-form">
             <label for="keeper-name">Adicionar goleiro</label>
             <div><input id="keeper-name" maxlength="80" placeholder="Nome do goleiro" required><button class="primary-button" type="submit">Adicionar</button></div>

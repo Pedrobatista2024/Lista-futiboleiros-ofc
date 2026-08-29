@@ -8,10 +8,14 @@ Sistema web para substituir a lista manual compartilhada no WhatsApp. Os jogador
 
 ## Regras da lista
 
-- Até 4 goleiros, gerenciados exclusivamente pelo administrador;
-- jogadores de linha 1 a 20 ficam como titulares;
-- jogadores 21 a 24 ficam como reservas;
-- jogadores a partir do 25º entram na lista de espera;
+O administrador define o número de times de cada edição. Para cada time, o sistema disponibiliza 1 vaga de goleiro, 5 vagas de jogadores titulares e 1 vaga de reserva. Os demais entram na lista de espera.
+
+Por exemplo, uma edição com 4 times possui 4 goleiros, 20 titulares e 4 reservas. Uma edição com 5 times possui 5 goleiros, 25 titulares e 5 reservas.
+
+- goleiros são gerenciados exclusivamente pelo administrador;
+- a capacidade se adapta automaticamente ao número de times;
+- o número de times pode ser editado sem alterar a ordem original;
+- uma redução é bloqueada enquanto houver goleiros acima do novo limite;
 - remoções promovem automaticamente os próximos jogadores ativos;
 - a ordem e o horário oficial são definidos pelo banco, não pelo celular.
 
