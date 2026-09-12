@@ -8,6 +8,10 @@
 # Documentação mantida apenas localmente
 SUPABASE_SETUP.md
 
+# Arquivos locais de automação/agente
+.agents/
+.codex/
+
 # Dependências e artefatos de build/teste
 node_modules/
 dist/
@@ -23,6 +27,8 @@ logs/
 tmp/
 temp/
 *.tmp
+*-teste.html
+*.local.html
 *.swp
 *.swo
 *~

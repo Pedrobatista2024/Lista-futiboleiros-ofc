@@ -64,14 +64,151 @@
           <small>Registrada em <time id="confirmation-time"></time></small>
 
           <div id="pix-card" class="pix-card" aria-labelledby="pix-title" hidden>
-            <p id="pix-title" class="pix-title">Pagamento via Pix</p>
-            <div class="pix-key-row">
-              <strong id="pix-key">futiboleiros.2020@gmail.com</strong>
-              <button id="copy-pix-button" class="copy-pix-button" type="button">Copiar chave</button>
+
+            <p id="pix-title" class="pix-title">
+              Pagamento via Pix
+            </p>
+
+            <div
+              id="pix-loading"
+              class="pix-guidance"
+            >
+              Preparando seu Pix de R$ 12,00...
             </div>
-            <p class="pix-guidance">Antes de fazer o Pix, confirme: <b>Antonio Anastacio de Sousa Silva</b> · <b>MERCADO PAGO IP LTDA</b>.</p>
-            <p class="pix-warning">Envie o comprovante no grupo do racha <b>FUTIBOLEIROS OFC</b>. O pagamento só será validado após o envio.</p>
-            <p id="copy-pix-feedback" class="copy-pix-feedback" role="status" aria-live="polite"></p>
+
+
+            <div
+              id="pix-payment-area"
+              hidden
+            >
+
+              <p
+                id="pix-payment-status"
+                class="pix-guidance"
+                role="status"
+                aria-live="polite"
+              >
+                Aguardando pagamento...
+              </p>
+
+
+              <p
+                style="
+                  margin: 12px 0;
+                  font-size: 1.5rem;
+                  font-weight: 800;
+                  text-align: center;
+                "
+              >
+                R$ 12,00
+              </p>
+
+
+              <div
+                style="
+                  display: flex;
+                  justify-content: center;
+                  margin: 16px 0;
+                "
+              >
+                <img
+                  id="pix-qr-image"
+                  alt="QR Code Pix para pagamento"
+                  style="
+                    width: min(260px, 100%);
+                    height: auto;
+                    background: #fff;
+                    border-radius: 12px;
+                  "
+                >
+              </div>
+
+
+              <p class="pix-guidance">
+                Escaneie o QR Code acima ou use o
+                Pix Copia e Cola.
+              </p>
+
+
+              <textarea
+                id="pix-code"
+                readonly
+                aria-label="Código Pix Copia e Cola"
+                style="
+                  width: 100%;
+                  min-height: 90px;
+                  padding: 10px;
+                  border: 1px solid #dfe7e1;
+                  border-radius: 10px;
+                  resize: none;
+                  font-size: .75rem;
+                  overflow-wrap: anywhere;
+                "
+              ></textarea>
+
+
+              <button
+                id="copy-pix-button"
+                class="copy-pix-button"
+                type="button"
+                style="margin-top: 10px;"
+              >
+                Copiar Pix
+              </button>
+
+
+              <p
+                id="copy-pix-feedback"
+                class="copy-pix-feedback"
+                role="status"
+                aria-live="polite"
+              ></p>
+
+
+              <p
+                id="pix-expiration"
+                class="pix-guidance"
+              ></p>
+
+            </div>
+
+
+            <div
+              id="pix-paid"
+              hidden
+              style="
+                margin-top: 12px;
+                padding: 14px;
+                border-radius: 10px;
+                background: #effaf3;
+                font-weight: 700;
+                text-align: center;
+              "
+            >
+              ✓ Pagamento confirmado
+            </div>
+
+
+            <div
+              id="pix-waiting-list"
+              hidden
+              class="pix-guidance"
+            >
+              Você está na lista de espera.
+              O Pix será disponibilizado quando você
+              entrar como titular ou reserva.
+            </div>
+
+
+            <div
+              id="pix-error"
+              hidden
+              class="pix-warning"
+            >
+              Não foi possível carregar o Pix agora.
+              Tente novamente em alguns instantes.
+            </div>
+
           </div>
         </div>
       </section>
